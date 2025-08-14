@@ -1,10 +1,11 @@
-import { TextInput, Pressable, Text, View, StyleSheet } from "react-native";
-import { useFormik } from "formik";
-import { TaskData, Status } from "./TaskData";
+import { TextInput, Pressable, Text, View } from "react-native";
 import DatePicker from "react-native-date-picker";
 import { Link } from "react-router-native";
+import { useFormik } from "formik";
 import * as yup from "yup";
-import theme from "./theme";
+
+import { TaskData, Status } from "./TaskData";
+import InputField from "./InputField";
 import styles from "./styles";
 
 const initialValues: TaskData = {
@@ -24,28 +25,6 @@ const validationSchema = yup.object().shape({
   location: yup.string().required("Location is required"),
 });
 
-const InputField = ({
-  label,
-  value,
-  onChange,
-}: {
-  label: string;
-  value: string;
-  onChange: (field: string) => void;
-}) => {
-  return (
-    <View>
-      <Text style={styles.text}>{label}</Text>
-      <TextInput
-        placeholder=""
-        value={value}
-        onChangeText={onChange}
-        style={{ ...styles.text, ...styles.textInput }}
-      />
-    </View>
-  );
-};
-
 const TaskForm = ({ onSubmit }: { onSubmit: (values: TaskData) => void }) => {
   const formik = useFormik({
     initialValues,
@@ -63,6 +42,7 @@ const TaskForm = ({ onSubmit }: { onSubmit: (values: TaskData) => void }) => {
         value={formik.values.title}
         onChange={formik.handleChange("title")}
       />
+
       <InputField
         label="Description"
         value={formik.values.description}
@@ -75,6 +55,7 @@ const TaskForm = ({ onSubmit }: { onSubmit: (values: TaskData) => void }) => {
           onDateChange={(date) => formik.setFieldValue("execTime", date)}
         />
       </View>
+
       {formik.touched.location && formik.errors.location && (
         <Text style={{ ...styles.text, ...styles.requireText }}>
           {formik.errors.location}
@@ -85,6 +66,7 @@ const TaskForm = ({ onSubmit }: { onSubmit: (values: TaskData) => void }) => {
         value={formik.values.location}
         onChange={formik.handleChange("location")}
       />
+
       <View style={styles.containerH}>
         <Link to="/" style={{ ...styles.text, ...styles.button }}>
           <Text style={{ ...styles.text, ...styles.buttonText }}>Cancel</Text>

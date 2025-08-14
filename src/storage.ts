@@ -4,7 +4,18 @@ import { TaskData } from "./TaskData";
 const getTasks = async (): Promise<TaskData[]> => {
   try {
     const value = await AsyncStorage.getItem("tasks");
-    return value != null ? JSON.parse(value) : [];
+    if (value == null) {
+      return [];
+    }
+    const tasks: TaskData[] = JSON.parse(value);
+    return tasks.map<TaskData>((task, index) => {
+      return {
+        ...task,
+        id: index,
+        execDate: new Date(task.execDate),
+        createdDate: new Date(task.createdDate),
+      };
+    });
   } catch (error) {
     console.error("getTasks failed with error: ", error);
     return [];
@@ -30,6 +41,6 @@ const clearTasks = async (): Promise<boolean> => {
     console.error("clearTasks failed with error: ", error);
     return false;
   }
-}
+};
 
 export default { getTasks, setTasks, clearTasks };

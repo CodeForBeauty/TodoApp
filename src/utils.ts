@@ -1,13 +1,15 @@
 import { Status } from "./TaskData";
 
 export const formatDate = (date: Date): string => {
-  return `${date.getFullYear()}/${date.getMonth() + 1}/${date.getDay()} ${date.getHours()}:${date.getMinutes()}`
-}
+  return `${date.getFullYear()}/${
+    date.getMonth() + 1
+  }/${date.getDay()} ${date.getHours()}:${date.getMinutes()}`;
+};
 
 export enum SortType {
   createdDate,
   execDate,
-  status
+  status,
 }
 
 export const statusString = (status: Status): string => {
@@ -34,4 +36,4 @@ export const statusFromString = (status: string): Status => {
     default:
       return Status.InProgress;
   }
-}
+};

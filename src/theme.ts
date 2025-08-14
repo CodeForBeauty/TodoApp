@@ -12,8 +12,7 @@ const theme = {
   font: {
     primarySize: 26,
     secondarySize: 20,
+  },
+};
 
-  }
-}
-
-export default theme
+export default theme;
