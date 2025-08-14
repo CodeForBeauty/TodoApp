@@ -20,7 +20,8 @@
     "react-native-date-picker": "^5.0.13",
     "react-native-dropdown-select-list": "^2.0.5",
     "react-native-web": "^0.20.0",
-    "react-router-native": "^6.30.0"
+    "react-router-native": "^6.30.0",
+    "yup": "^1.7.0"
   },
   "devDependencies": {
     "@babel/core": "^7.25.2",

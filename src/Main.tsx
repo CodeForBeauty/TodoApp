@@ -10,6 +10,7 @@ import { Status, TaskData } from "./TaskData";
 import Task from "./Task";
 import storage from "./storage";
 import { SortType } from "./utils";
+import styles from "./styles";
 
 export default function Main() {
   const [isAsc, setIsAsc] = useState(false);
@@ -93,12 +94,3 @@ export default function Main() {
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: "#fff",
-    alignItems: "center",
-    justifyContent: "center",
-  },
-});
