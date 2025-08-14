@@ -22,4 +22,14 @@ const setTasks = async (tasks: TaskData[]): Promise<boolean> => {
   }
 };
 
-export default { getTasks, setTasks };
+const clearTasks = async (): Promise<boolean> => {
+  try {
+    await AsyncStorage.removeItem("tasks");
+    return true;
+  } catch (error) {
+    console.error("clearTasks failed with error: ", error);
+    return false;
+  }
+}
+
+export default { getTasks, setTasks, clearTasks };

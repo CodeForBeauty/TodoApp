@@ -1,13 +1,15 @@
-import { TextInput } from "react-native";
-import { useFormik, useFormikContext } from "formik";
+import { TextInput, Pressable, Text, View } from "react-native";
+import { useFormik } from "formik";
 import { TaskData, Status } from "./TaskData";
 import DatePicker from "react-native-date-picker";
+import { Link } from "react-router-native";
 
 const initialValues: TaskData = {
+  id: 0,
   title: "Title",
   description: "Description",
-  createdTime: new Date(),
-  execTime: new Date(),
+  createdDate: new Date(),
+  execDate: new Date(),
   location: "",
   status: Status.InProgress,
 };
@@ -19,7 +21,7 @@ const TaskForm = ({ onSubmit }: { onSubmit: (values: TaskData) => void }) => {
   });
 
   return (
-    <div>
+    <View>
       <TextInput
         placeholder="Title"
         value={formik.values.title}
@@ -31,7 +33,7 @@ const TaskForm = ({ onSubmit }: { onSubmit: (values: TaskData) => void }) => {
         onChangeText={formik.handleChange("description")}
       />
       <DatePicker
-        date={formik.values.execTime}
+        date={formik.values.execDate}
         onDateChange={(date) => formik.setFieldValue("execTime", date)}
       />
       <TextInput
@@ -39,7 +41,13 @@ const TaskForm = ({ onSubmit }: { onSubmit: (values: TaskData) => void }) => {
         value={formik.values.location}
         onChangeText={formik.handleChange("location")}
       />
-    </div>
+      <Pressable onPress={() => formik.submitForm()}>
+        <Text>Create</Text>
+      </Pressable>
+      <Link to="/">
+        <Text>back</Text>
+      </Link>
+    </View>
   );
 };
 

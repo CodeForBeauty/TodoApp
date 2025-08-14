@@ -5,10 +5,11 @@ export enum Status {
 }
 
 export type TaskData = {
+  id: number,
   title: string;
   description: string;
-  createdTime: Date;
-  execTime: Date;
+  createdDate: Date;
+  execDate: Date;
   location: string;
   status: Status;
 };
